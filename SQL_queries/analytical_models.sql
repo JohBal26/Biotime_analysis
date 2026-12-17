@@ -1,12 +1,10 @@
 ------ Analytical Data Marts ------
--- Validierung Geographical Coverage
-
-
 USE ROLE ACCOUNTADMIN;
 USE WAREHOUSE BIOTIME_WH;
 USE DATABASE BIOTIME;
 USE SCHEMA RAW;
 
+-- Validierung Geographical Coverage
 SELECT
     COUNT(*) AS total_rows,
     COUNT(DISTINCT location_key) AS unique_locations,
