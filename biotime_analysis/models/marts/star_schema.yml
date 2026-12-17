@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: dim_study
+    description: Study metadata and environmental characteristics.
+    columns:
+      - name: study_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: realm
+        data_tests:
+          - accepted_values:
+              values: ['Marine', 'Terrestrial', 'Freshwater']
+
+  - name: dim_taxon
+    description: Standardized taxonomic hierarchy.
+    columns:
+      - name: taxon_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_sample
+    description: Unique study and sample combinations.
+    columns:
+      - name: sample_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_location
+    description: Unique geographic coordinate combinations.
+    columns:
+      - name: location_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: Observation dates with varying temporal resolution.
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: temporal_resolution
+        data_tests:
+          - accepted_values:
+              values: ['Day', 'Month', 'Year', 'Unknown']
+
+  - name: fct_observations
+    description: Individual BioTIME observation records.
+    columns:
+      - name: observation_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: study_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_study')
+              field: study_id
+
+      - name: taxon_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_taxon')
+              field: taxon_id
+
+      - name: sample_key
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_sample')
+              field: sample_key
+
+      - name: location_key
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_location')
+              field: location_key
+
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+
+      - name: observation_count
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [1]
+              quote: false

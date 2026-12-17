@@ -17,3 +17,5 @@ snapshot-paths:
 models:
   biotime_analysis:
     +materialized: view
+    marts:
+      +materialized: table
