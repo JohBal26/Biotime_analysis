@@ -1,0 +1,29 @@
+sources:
+  - name: BIOTIME_RAW
+    database: BIOTIME
+    schema: RAW
+    tables:
+      - name: ABUNDANCE
+        identifier: ABUNDANCE
+      - name: ALLRAWDATA
+        identifier: ALLRAWDATA
+      - name: BIOMASS
+        identifier: BIOMASS
+      - name: CITATION1
+        identifier: CITATION1
+      - name: CONTACTS
+        identifier: CONTACTS
+      - name: CURATION
+        identifier: CURATION
+      - name: DATASETS
+        identifier: DATASETS
+      - name: METHODS
+        identifier: METHODS
+      - name: SAMPLES
+        identifier: SAMPLES
+      - name: SITE
+        identifier: SITE
+      - name: SPECIES
+        identifier: SPECIES
+      - name: SPECIESSPARE
+        identifier: SPECIESSPARE
